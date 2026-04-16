@@ -23,18 +23,17 @@ jobs:
       with:
         node-version: '18'
 
-    - name: Install dependencies
-        cd frontend && npm ci
+    - name: Install frontend dependencies
+      run: cd frontend && npm ci
 
-    - name: Run tests
-      cd frontend && npm test -- --passWithNoTests
+    - name: Run frontend tests
+      run: cd frontend && npm test -- --passWithNoTests
 
-
-    - name: Build
-      cd frontend && npm run build
+    - name: Build frontend
+      run: cd frontend && npm run build
 
     - name: Create .nojekyll
-      cd frontend && touch dist/.nojekyll
+      run: cd frontend && touch dist/.nojekyll
 
     - name: Deploy to GitHub Pages
       uses: peaceiris/actions-gh-pages@v3
@@ -43,3 +42,4 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./frontend/dist
         enable_jekyll: false
+
